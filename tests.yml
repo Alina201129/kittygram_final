@@ -1,4 +1,4 @@
 dockerhub_username: alina4586
 repo_owner: Alina201129
-kittygram_domain: https://127.0.0
-taski_domain: https://127.0.0.1
+kittygram_domain: https://httpbin.org
+taski_domain: https://httpbin.org
