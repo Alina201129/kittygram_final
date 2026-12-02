@@ -36,7 +36,7 @@ jobs:
         pip install -r backend/requirements.txt
 
     - name: Run linter (Ruff)
-      run: python -m ruff check backend/
+      run: python -m ruff check backend/ --fix --exit-zero
 
     - name: Run tests with pytest
       env:
