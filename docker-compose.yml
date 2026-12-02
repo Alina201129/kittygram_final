@@ -1,27 +1,40 @@
-version: '3'
+version: '3.8'
 
 volumes:
-  pg_data:
   static:
+  media:
+  pg_data:
 
 services:
   db:
     image: postgres:13
+    env_file: .env
     volumes:
       - pg_data:/var/lib/postgresql/data
+
   backend:
-    build: ./backend/
+    build: ./backend
     env_file: .env
+    depends_on:
+      - db
+    volumes:
+      - static:/app/static/
+      - media:/app/media/
+
   frontend:
-    env_file: .env
-    build: ./frontend/
-    command: cp -r /app/build/. /static/
+    build: ./frontend
+    command: sh -c "npm run build && npm install -g serve && serve -s build -l 3000"
     volumes:
-      - static:/static
+      - static:/app/build/
+
+
   gateway:
-    build: ./nginx/
-    env_file: .env
+    build: ./nginx
     ports:
-      - 9000:80
+      - "80:80"
     volumes:
-      - static:/static
+      - static:/usr/share/nginx/html/
+      - media:/app/media/
+    depends_on:
+      - backend
+      - frontend
